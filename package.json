@@ -1,0 +1,24 @@
+{
+  "name": "twilio-send-mail-template",
+  "version": "1.0.0",
+  "description": "Send SendGrid dynamic-template emails with base64 card image and PDF attachment (SDK and REST)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "send:sdk": "tsx src/send-sdk.ts",
+    "send:rest": "tsx src/send-rest.ts",
+    "build": "tsc"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@sendgrid/mail": "^8.1.4",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}
