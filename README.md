@@ -2,8 +2,7 @@
 
 TypeScript demo that sends a **SendGrid dynamic-template** email with:
 
-- **Client name** personalization (`{{clientName}}`, demo value in code)
-- **Card photo** as a base64 data URI for an HTML image (`{{cardPhoto}}` → `<img src="{{cardPhoto}}" width="100%"/>`)
+- **Card photo** as a base64 data URI for an HTML image (`{{photo}}` → `<img src="{{photo}}" width="100%"/>`)
 - **PDF attachment** encoded as base64
 
 Two equivalent transports are included:
@@ -13,7 +12,7 @@ Two equivalent transports are included:
 | `npm run send:sdk` | Official `@sendgrid/mail` SDK |
 | `npm run send:rest` | Native `fetch` against `POST https://api.sendgrid.com/v3/mail/send` |
 
-Use the SDK when you want the maintained client helpers; use REST when you prefer zero SDK dependency beyond `dotenv` (or want to inspect the raw wire payload).
+Use the SDK when you want the maintained client helpers; use REST when you prefer zero SDK dependency beyond `dotenv` (or want to inspect the raw wire payload). Both send the same dynamic template data and attachments.
 
 ## Prerequisites
 
@@ -21,10 +20,8 @@ Use the SDK when you want the maintained client helpers; use REST when you prefe
 - A [SendGrid](https://sendgrid.com/) account with:
   - An API key with **Mail Send** permission
   - A **verified sender** (or authenticated domain)
-  - A **dynamic template** whose HTML uses:
-    - `{{clientName}}`
-    - `{{cardPhoto}}` as a full data URI, e.g.  
-      `<img src="{{cardPhoto}}" width="100%"/>`
+  - A **dynamic template** whose HTML uses `{{photo}}` as a full data URI, e.g.  
+    `<img src="{{photo}}" width="100%"/>`
 
 ## Project layout
 
@@ -73,11 +70,9 @@ TO_EMAIL=recipient@example.com
 | `FROM_EMAIL` | Verified sender address |
 | `TO_EMAIL` | Recipient address |
 
-`{{clientName}}` is hardcoded as a demo value (`Jane Doe`) in `src/email-data.ts`.
-
 4. Optionally replace the demo files under `input/`:
 
-- `input/card.jpg` — encoded as `data:image/jpeg;base64,...` for `cardPhoto`
+- `input/card.jpg` — encoded as `data:image/jpeg;base64,...` and sent as `{{photo}}`
 - `input/document.pdf` — attached as `document.pdf` (`application/pdf`)
 
 ## Run
@@ -106,7 +101,8 @@ Compiles TypeScript to `dist/`.
 
 ## Template notes
 
-- `cardPhoto` **must** include the data-URI prefix (`data:image/jpeg;base64,...`), not raw base64 alone, so the template `<img>` tag can render it.
+- Dynamic template data uses the key `photo` (Handlebars: `{{photo}}`).
+- `photo` **must** include the data-URI prefix (`data:image/jpeg;base64,...`), not raw base64 alone, so the template `<img>` tag can render it.
 - Large images inflate the JSON body; keep demo assets small. SendGrid limits total message size (including attachments) to under ~30MB.
 - Attachment shape matches the Mail Send API:
 
